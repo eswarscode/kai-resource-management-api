@@ -10,6 +10,11 @@ them. At release time, move those entries under a new `## [vX.Y.Z] - YYYY-MM-DD`
 
 ## [Unreleased]
 
+### Added
+
+- `GlobalConfig.prometheusRule` — create a PrometheusRule with recording rules for node pool,
+  project and department metrics, with labels for a Prometheus `ruleSelector`.
+
 ## [v0.1.9] - 2026-11-05
 
 ### Added
