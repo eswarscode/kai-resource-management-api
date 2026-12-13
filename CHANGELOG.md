@@ -15,6 +15,11 @@ them. The release workflow moves them under a new `## [vX.Y.Z] - YYYY-MM-DD` hea
 - `GlobalConfig.prometheusRule` — create a PrometheusRule with recording rules for node pool,
   project and department metrics, with labels for a Prometheus `ruleSelector`.
 
+### Changed
+
+- `NodePool.spec.labelValue` must not be empty when set (`minLength: 1`). A node with an
+  empty nodepool label is unassigned, so such a pool could never match a node.
+
 ## [v0.1.9] - 2026-11-05
 
 ### Added

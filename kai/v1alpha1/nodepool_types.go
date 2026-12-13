@@ -51,6 +51,8 @@ type NodePoolSpec struct {
 	LabelKey string `json:"labelKey,omitempty"`
 
 	// LabelValue is the label value a node must have to be assigned to this nodepool.
+	// It cannot be empty: a node's empty nodepool label means it is unassigned.
+	// +kubebuilder:validation:MinLength=1
 	LabelValue string `json:"labelValue,omitempty"`
 
 	// PreferredNetworkTopologyName is the name of the NetworkTopology attached to the nodepool.

@@ -195,3 +195,19 @@ var _ = Describe("NodePool minRuntime CRD rules", func() {
 		Expect(errs).To(BeEmpty())
 	})
 })
+
+var _ = Describe("NodePool labelValue CRD schema", func() {
+	It("requires a non-empty labelValue when it is set", func() {
+		data, err := os.ReadFile(filepath.Clean(crdPath))
+		Expect(err).NotTo(HaveOccurred())
+
+		var crd apiextensionsv1.CustomResourceDefinition
+		Expect(yaml.Unmarshal(data, &crd)).To(Succeed())
+		Expect(crd.Spec.Versions).To(HaveLen(1))
+
+		spec := crd.Spec.Versions[0].Schema.OpenAPIV3Schema.Properties["spec"]
+		// The default nodepool leaves the field unset, so it stays valid.
+		Expect(spec.Required).NotTo(ContainElement("labelValue"))
+		Expect(spec.Properties["labelValue"].MinLength).To(HaveValue(BeEquivalentTo(1)))
+	})
+})
