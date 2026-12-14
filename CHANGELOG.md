@@ -10,6 +10,8 @@ them. The release workflow moves them under a new `## [vX.Y.Z] - YYYY-MM-DD` hea
 
 ## [Unreleased]
 
+## [v0.1.10] - 2026-12-14
+
 ### Added
 
 - `GlobalConfig.prometheusRule` — create a PrometheusRule with recording rules for node pool,
