@@ -6,33 +6,35 @@ package v1alpha1
 
 // QueueResourcesConfig defines resource allocations for GPU, CPU, and Memory
 type QueueResourcesConfig struct {
-	// GPU resources in fractions (e.g. 0.7 = 70% of a GPU)
+	// GPU quota for the queue, in GPUs. Fractions are allowed: 0.5 is
+	// half a GPU.
 	GPU SystemResource `json:"gpu,omitempty"`
 
-	// CPU resources in millicpus (e.g. 1000 = 1 CPU)
+	// CPU quota for the queue, in millicpus: 1000 is one CPU.
 	CPU SystemResource `json:"cpu,omitempty"`
 
-	// Memory resources in megabytes (1 MB = 10^6 bytes)
+	// Memory quota for the queue, in megabytes of 10^6 bytes: 1000 is
+	// 1 GB.
 	Memory SystemResource `json:"memory,omitempty"`
 }
 
 // SystemResource defines resource limits and quotas
 type SystemResource struct {
-	// Amount the queue is guaranteed: it can always reclaim up to this from queues that
-	// borrowed it. In the resource's unit: GPUs, millicpus or megabytes.
-	// -1 means unlimited. 0, the default, guarantees nothing.
+	// Amount the queue is guaranteed, in this resource's unit. It can
+	// always reclaim it from queues that borrowed it. -1 means
+	// unlimited. 0, the default, guarantees none.
 	// +optional
 	Deserved float64 `json:"deserved"`
 
-	// The queue's share of spare capacity above deserved, relative to its sibling queues:
-	// weights 2 and 1 split it two-to-one. Unitless. 0, the default, means the queue never
-	// borrows.
+	// The queue's share of spare capacity above deserved, relative to
+	// its sibling queues: weights 2 and 1 split it two-to-one. 0, the
+	// default, means the queue never borrows.
 	// +optional
 	OverQuotaWeight float64 `json:"overQuotaWeight"`
 
-	// Hard ceiling on what the queue may hold, however idle the cluster is. In the
-	// resource's unit: GPUs, millicpus or megabytes. -1 means no ceiling. 0, the default,
-	// allows nothing, not even the deserved amount.
+	// Most the queue may hold, in this resource's unit, however idle
+	// the cluster is. -1 means no limit. 0, the default, allows none,
+	// not even the deserved amount.
 	// +optional
 	Limit float64 `json:"limit"`
 }
