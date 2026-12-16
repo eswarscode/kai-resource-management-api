@@ -10,6 +10,11 @@ them. The release workflow moves them under a new `## [vX.Y.Z] - YYYY-MM-DD` hea
 
 ## [Unreleased]
 
+### Added
+
+- Descriptions for the queue quota fields `deserved`, `limit` and `overQuotaWeight`, shown by
+  `kubectl explain`: what each does, its unit, and what `-1` and the default `0` mean.
+
 ## [v0.1.10] - 2026-12-14
 
 ### Added
