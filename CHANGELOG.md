@@ -12,9 +12,8 @@ them. The release workflow moves them under a new `## [vX.Y.Z] - YYYY-MM-DD` hea
 
 ### Added
 
-- Descriptions for the queue quota fields shown by `kubectl explain`: the unit of `gpu`, `cpu`
-  and `memory`, and what `deserved`, `limit` and `overQuotaWeight` do, including `-1` and the
-  default `0`.
+- Descriptions for the queue quota fields `deserved`, `limit` and `overQuotaWeight`, shown by
+  `kubectl explain`: what each does, and what `-1` and the default `0` mean.
 
 ## [v0.1.10] - 2026-12-14
 

@@ -100,8 +100,7 @@ spec:
                       description: Queue resources definition
                       properties:
                         cpu:
-                          description: 'CPU quota for the queue, in millicpus: 1000
-                            is one CPU.'
+                          description: CPU resources in millicpus (e.g. 1000 = 1 CPU)
                           properties:
                             deserved:
                               description: |-
@@ -123,9 +122,8 @@ spec:
                               type: number
                           type: object
                         gpu:
-                          description: |-
-                            GPU quota for the queue, in GPUs. Fractions are allowed: 0.5 is
-                            half a GPU.
+                          description: GPU resources in fractions (e.g. 0.7 = 70%
+                            of a GPU)
                           properties:
                             deserved:
                               description: |-
@@ -147,9 +145,8 @@ spec:
                               type: number
                           type: object
                         memory:
-                          description: |-
-                            Memory quota for the queue, in megabytes of 10^6 bytes: 1000 is
-                            1 GB.
+                          description: Memory resources in megabytes (1 MB = 10^6
+                            bytes)
                           properties:
                             deserved:
                               description: |-

@@ -6,15 +6,13 @@ package v1alpha1
 
 // QueueResourcesConfig defines resource allocations for GPU, CPU, and Memory
 type QueueResourcesConfig struct {
-	// GPU quota for the queue, in GPUs. Fractions are allowed: 0.5 is
-	// half a GPU.
+	// GPU resources in fractions (e.g. 0.7 = 70% of a GPU)
 	GPU SystemResource `json:"gpu,omitempty"`
 
-	// CPU quota for the queue, in millicpus: 1000 is one CPU.
+	// CPU resources in millicpus (e.g. 1000 = 1 CPU)
 	CPU SystemResource `json:"cpu,omitempty"`
 
-	// Memory quota for the queue, in megabytes of 10^6 bytes: 1000 is
-	// 1 GB.
+	// Memory resources in megabytes (1 MB = 10^6 bytes)
 	Memory SystemResource `json:"memory,omitempty"`
 }
 
